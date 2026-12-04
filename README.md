@@ -49,10 +49,52 @@ Ce dataset a été retenu car sa structure multi-tables permet de reproduire un 
 **Source :** Microsoft, via [Maven Analytics](https://mavenanalytics.io/data-playground/global-electronics-retailer).  
 **Licence :** Public Domain (domaine public).
 
+
+
+## Compréhension des données et audit qualité
+
+Une première phase d'exploration et d'audit qualité a été réalisée avec **Python (Pandas)** sur les cinq tables du dataset, afin d'évaluer leur fiabilité, de comprendre leurs relations et de préparer leur exploitation analytique.
+
+Les contrôles ont notamment porté sur :
+
+- **La structure des données** : dimensions, types de variables et granularité des tables.
+- **La qualité des données** : valeurs manquantes, doublons, unicité des identifiants et cohérence des valeurs.
+- **L'intégrité référentielle** : vérification des relations entre les ventes et les référentiels associés.
+- **La cohérence métier** : validité des prix, des coûts, des quantités, des dates et des taux de change.
+- **La couverture des référentiels** : identification des produits et magasins sans transaction.
+
+### Principaux résultats
+
+L'audit n'a révélé aucune anomalie majeure bloquante pour l'exploitation analytique du dataset. Plusieurs particularités ont néanmoins été identifiées et documentées :
+
+- **Ventes** : les dates de livraison manquantes correspondent aux ventes réalisées en magasin et ne nécessitent aucune imputation.
+- **Produits** : les formats monétaires nécessitent une normalisation avant leur exploitation numérique.
+- **Référentiels** : 25 produits et 9 magasins physiques ne présentent aucune transaction sur la période étudiée et seront conservés.
+- **Taux de change** : le référentiel couvre l'intégralité de la période des ventes, sans interruption calendaire. La convention de conversion retenue a été documentée.
+
+Les contrôles, investigations et décisions de traitement sont détaillés dans le notebook :
+
+**[Consulter l'audit qualité des données](notebooks/01_data_audit.ipynb)**
+
+Cette première phase constitue la base de la prochaine étape : **la conception du modèle de données analytique**.
+
+
 ## Stack technique
 
-La stack technique sera définie progressivement au cours du projet.
+- **Python (Pandas)** : exploration, contrôle et audit qualité des données.
+- **Jupyter Notebook** : documentation des analyses, investigations et résultats.
+
+**Technologies prévues pour les prochaines étapes :** PostgreSQL, SQL et Power BI (Power Query, DAX).
+
+
 
 ## Statut du projet
 
-Projet en cours de construction.
+**Projet en cours de développement.**
+
+- [x] Compréhension du dataset et audit qualité des cinq tables
+- [ ] Conception du modèle de données analytique
+- [ ] Intégration et préparation des données dans PostgreSQL
+- [ ] Analyses SQL et construction des KPI
+- [ ] Développement du tableau de bord Power BI
+- [ ] Synthèse des résultats et recommandations métier
