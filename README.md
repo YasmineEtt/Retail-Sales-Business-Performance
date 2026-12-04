@@ -42,7 +42,7 @@ Les données sont réparties dans cinq tables métier principales :
 
 Un sixième fichier, `Data_Dictionary`, documente les différents champs du dataset.
 
-La table `Sales` constitue la table centrale du modèle. Son niveau de granularité correspond à la **ligne de commande** : une ligne représente un produit acheté au sein d'une commande. Elle est reliée aux autres tables par les identifiants du client, du produit et du magasin, ainsi que par la date et la devise pour les taux de change.
+La table `Sales` constitue la table centrale des données transactionnelles. Son niveau de granularité correspond à la **ligne de commande** : une ligne représente un produit acheté au sein d'une commande. Elle est reliée aux autres tables par les identifiants du client, du produit et du magasin, ainsi que par la date et la devise pour les taux de change.
 
 Ce dataset a été retenu car sa structure multi-tables permet de reproduire un cas d'analyse décisionnelle proche d'un environnement professionnel. Il offre notamment la possibilité d'étudier l'évolution des ventes, la rentabilité des produits, les performances géographiques et magasins ainsi que le comportement des clients, tout en mettant en pratique SQL, la modélisation dimensionnelle, la construction de KPI et la création d'un tableau de bord Power BI.
 
@@ -79,6 +79,41 @@ Les contrôles, investigations et décisions de traitement sont détaillés dans
 Cette première phase constitue la base de la prochaine étape : **la conception du modèle de données analytique**.
 
 
+## Conception du modèle analytique
+
+À l'issue de l'audit qualité, un modèle analytique en étoile a été conçu afin de structurer les données pour les analyses SQL et la visualisation sous Power BI.
+
+La démarche de modélisation s'est déroulée en deux étapes :
+
+1. **Modélisation conceptuelle (MCD)** : identification des entités, des associations et des cardinalités à partir des données sources.
+2. **Modélisation dimensionnelle** : conception d'un schéma en étoile organisé autour de `FactSales`, avec une granularité correspondant à une ligne de commande.
+
+Le modèle final comprend :
+
+- **Une table de faits** : `FactSales`, contenant les ventes et les indicateurs financiers estimés.
+- **Quatre dimensions** : `DimCustomer`, `DimProduct`, `DimStore` et `DimDate`.
+- **Un référentiel indépendant** : `Exchange_Rates`, conservé pour d'éventuelles conversions monétaires.
+
+Les choix de conception ont été documentés et justifiés, notamment la granularité des données, les clés, les cardinalités, les mesures financières et la gestion des dates de commande et de livraison.
+
+### Modèles de données
+
+**Modèle conceptuel initial (MCD)**
+
+![Modèle conceptuel initial](docs/mcd_source.svg)
+
+**Modèle analytique en étoile**
+
+![Schéma en étoile](docs/star_schema.png)
+
+### Documentation détaillée
+
+La documentation technique et fonctionnelle présente les tables, les relations, les règles de transformation, les contrôles qualité prévus ainsi que les justifications des décisions de modélisation.
+
+**[Consulter la documentation complète du modèle analytique](docs/analytical_data_model.md)**
+
+
+
 ## Stack technique
 
 - **Python (Pandas)** : exploration, contrôle et audit qualité des données.
@@ -93,7 +128,7 @@ Cette première phase constitue la base de la prochaine étape : **la conception
 **Projet en cours de développement.**
 
 - [x] Compréhension du dataset et audit qualité des cinq tables
-- [ ] Conception du modèle de données analytique
+- [x] Conception et documentation du modèle analytique des données
 - [ ] Intégration et préparation des données dans PostgreSQL
 - [ ] Analyses SQL et construction des KPI
 - [ ] Développement du tableau de bord Power BI
