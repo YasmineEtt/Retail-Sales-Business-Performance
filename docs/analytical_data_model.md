@@ -19,7 +19,7 @@ Avant la conception du modèle analytique, un **modèle conceptuel de données (
 
 Cette étape a permis d'identifier les entités, leurs attributs et identifiants, de formaliser les associations et cardinalités, et de confronter ces relations aux résultats de l'audit qualité.
 
-![Modèle conceptuel initial](mcd_source.png)
+![Modèle conceptuel initial](mcd_source.svg)
 
 Le MCD sert de **point de départ à la modélisation analytique**, mais ne constitue pas le schéma destiné aux analyses. Le passage au **schéma en étoile** répond à des besoins différents : agréger les ventes selon plusieurs axes métier et simplifier les analyses SQL et Power BI.
 
